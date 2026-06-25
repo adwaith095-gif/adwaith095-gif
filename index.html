@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adwaith Deepthi Prasanth — Engineer in the Making</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+/* ═══════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════ */
+:root {
+  --forge:      #E8650A;
+  --brass:      #C9922E;
+  --copper:     #B5541B;
+  --coal:       #0A0A0A;
+  --navy:       #0A1628;
+  --navy-mid:   #0D1F3C;
+  --navy-light: #162847;
+  --parchment:  #EAD5A8;
+  --parch-dim:  #C4AA78;
+  --smoke:      #1E1E1E;
+  --rivet:      #4A3F2F;
+  --text-main:  #D4C5A9;
+  --text-dim:   #8A7D68;
+  --glow:       rgba(232,101,10,0.35);
+  --font-display: 'Cinzel Decorative', serif;
+  --font-body:    'Rajdhani', sans-serif;
+  --font-mono:    'Share Tech Mono', monospace;
+}
+
+/* ═══════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--coal);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--coal); }
+::-webkit-scrollbar-thumb { background: var(--forge); border-radius: 3px; }
+
+/* ═══════════════════════════════════
+   GLOBAL TEXTURE OVERLAY
+═══════════════════════════════════ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(10,22,40,0.8) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.013'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ═══════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3rem;
+  height: 70px;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201,146,46,0.3);
+}
+
+nav::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--forge), var(--brass), var(--forge), transparent);
+  animation: scanline 4s linear infinite;
+}
+
+@keyframes scanline {
+  0%   { opacity: 0.4; }
+  50%  { opacity: 1; }
+  100% { opacity: 0.4; }
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--brass);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.nav-logo-gear {
+  width: 28px; height: 28px;
+  fill: var(--forge);
+  animation: spin-slow 8s linear infinite;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--parch-dim);
+  text-decoration: none;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -4px;
+  width: 0; height: 1px;
+  background: var(--forge);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover { color: var(--forge); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.nav-toggle span {
+  width: 24px; height: 2px;
+  background: var(--brass);
+  display: block;
+  transition: all 0.3s;
+}
+
+/* ═══════════════════════════════════
+   SECTION UTILITY
+═══════════════════════════════════ */
+section {
+  position: relative;
+  z-index: 1;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--forge);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-label::before {
+  content: '';
+  width: 40px; height: 1px;
+  background: var(--forge);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  color: var(--parchment);
+  line-height: 1.2;
+}
+
+/* Riveted panel border */
+.riveted {
+  position: relative;
+  border: 1px solid rgba(201,146,46,0.25);
+}
+
+.riveted::before, .riveted::after {
+  content: '';
+  position: absolute;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--brass), var(--rivet));
+  box-shadow: 0 0 4px rgba(201,146,46,0.5);
+}
+
+.riveted::before { top: -5px; left: -5px; }
+.riveted::after  { bottom: -5px; right: -5px; }
+
+/* ═══════════════════════════════════
+   SCROLL ANIMATIONS
+═══════════════════════════════════ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fade-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.fade-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.stagger-child { transition-delay: calc(var(--i, 0) * 0.12s); }
+
+/* ═══════════════════════════════════
+   HERO
+═══════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 70px 6rem 0;
+  background:
+    radial-gradient(ellipse at 70% 50%, rgba(10,22,40,0.95) 0%, transparent 70%),
+    radial-gradient(ellipse at 20% 80%, rgba(232,101,10,0.08) 0%, transparent 50%),
+    var(--coal);
+  overflow: hidden;
+}
+
+.hero-left {
+  padding-right: 3rem;
+  padding-top: 2rem;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  color: var(--forge);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.hero-eyebrow span {
+  display: inline-block;
+  width: 32px; height: 1px;
+  background: var(--forge);
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--parchment);
+  margin-bottom: 0.5rem;
+  animation: emerge 1s ease both;
+}
+
+@keyframes emerge {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-name .accent-word {
+  color: var(--forge);
+  display: block;
+  position: relative;
+}
+
+.hero-name .accent-word::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -4px;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--forge), transparent);
+  animation: underline-draw 1.2s 0.5s ease both;
+  transform-origin: left;
+}
+
+@keyframes underline-draw {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.hero-tagline {
+  font-size: 1.1rem;
+  color: var(--parch-dim);
+  margin: 1.5rem 0 2.5rem;
+  animation: emerge 1s 0.3s ease both;
+  max-width: 440px;
+  line-height: 1.8;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+  animation: emerge 1s 0.5s ease both;
+}
+
+.hero-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(201,146,46,0.4);
+  color: var(--parch-dim);
+  background: rgba(201,146,46,0.05);
+  position: relative;
+}
+
+.hero-tag:first-child {
+  border-color: var(--forge);
+  color: var(--forge);
+  background: rgba(232,101,10,0.1);
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.85rem 2rem;
+  background: var(--forge);
+  color: var(--coal);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.3s;
+  animation: emerge 1s 0.7s ease both;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--brass);
+  transform: translateX(-100%);
+  transition: transform 0.3s;
+}
+
+.hero-cta:hover::before { transform: translateX(0); }
+.hero-cta span { position: relative; z-index: 1; }
+
+.hero-cta svg {
+  width: 16px; height: 16px;
+  position: relative; z-index: 1;
+  fill: var(--coal);
+}
+
+/* GEAR ILLUSTRATION */
+.hero-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.gear-assembly {
+  width: 480px;
+  height: 480px;
+  position: relative;
+  animation: emerge 1.2s 0.2s ease both;
+}
+
+.gear-assembly svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 30px rgba(232,101,10,0.3));
+}
+
+@keyframes spin-slow     { to { transform: rotate(360deg); } }
+@keyframes spin-slow-rev { to { transform: rotate(-360deg); } }
+@keyframes spin-fast     { to { transform: rotate(360deg); } }
+
+.gear-1 { animation: spin-slow 12s linear infinite; transform-origin: 240px 210px; transform-box: fill-box; }
+.gear-2 { animation: spin-slow-rev 8s linear infinite; transform-origin: 152px 150px; transform-box: fill-box; }
+.gear-3 { animation: spin-slow 16s linear infinite; transform-origin: 330px 310px; transform-box: fill-box; }
+.gear-4 { animation: spin-slow-rev 6s linear infinite; transform-origin: 100px 280px; transform-box: fill-box; }
+.gear-5 { animation: spin-slow 20s linear infinite; transform-origin: 370px 140px; transform-box: fill-box; }
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(8px); }
+}
+
+.hero-scroll-hint svg {
+  width: 20px; height: 20px;
+  stroke: var(--forge);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+/* ═══════════════════════════════════
+   ABOUT
+═══════════════════════════════════ */
+#about {
+  padding: 8rem 6rem;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+
+#about::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brass), transparent);
+}
+
+#about::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brass), transparent);
+}
+
+.about-bg-text {
+  position: absolute;
+  top: 50%;
+  right: -2%;
+  transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-size: 14rem;
+  font-weight: 900;
+  color: rgba(255,255,255,0.02);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.05em;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 6rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-portrait {
+  position: relative;
+}
+
+.portrait-frame {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background:
+    linear-gradient(135deg, var(--navy-mid) 0%, var(--navy-light) 100%);
+  border: 1px solid rgba(201,146,46,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.portrait-frame::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed rgba(201,146,46,0.15);
+  pointer-events: none;
+}
+
+.portrait-initials {
+  font-family: var(--font-display);
+  font-size: 6rem;
+  font-weight: 900;
+  color: var(--forge);
+  opacity: 0.6;
+  letter-spacing: -0.05em;
+  text-shadow: 0 0 60px rgba(232,101,10,0.5);
+}
+
+.portrait-corner {
+  position: absolute;
+  width: 24px; height: 24px;
+  border-color: var(--brass);
+  border-style: solid;
+}
+.portrait-corner.tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.portrait-corner.tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.portrait-corner.bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+.portrait-corner.br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+.portrait-badge {
+  position: absolute;
+  bottom: -16px;
+  right: -16px;
+  width: 90px; height: 90px;
+  background: var(--forge);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--coal);
+  font-weight: 700;
+  box-shadow: 0 0 20px rgba(232,101,10,0.5);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.about-content .section-title {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  margin-bottom: 1.5rem;
+}
+
+.about-intro {
+  font-size: 1.1rem;
+  color: var(--text-main);
+  margin-bottom: 2rem;
+  line-height: 1.9;
+}
+
+.about-intro strong {
+  color: var(--brass);
+  font-weight: 600;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.stat-box {
+  padding: 1.2rem;
+  background: rgba(232,101,10,0.06);
+  border: 1px solid rgba(232,101,10,0.2);
+  text-align: center;
+  position: relative;
+}
+
+.stat-box::before {
+  content: attr(data-rivet);
+  position: absolute;
+  top: -6px; left: 50%;
+  transform: translateX(-50%);
+  width: 12px; height: 12px;
+  background: radial-gradient(circle, var(--brass), var(--rivet));
+  border-radius: 50%;
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--forge);
+  display: block;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* ═══════════════════════════════════
+   INTERESTS
+═══════════════════════════════════ */
+#interests {
+  padding: 8rem 6rem;
+  background: var(--coal);
+  position: relative;
+}
+
+.interests-header {
+  max-width: 1200px;
+  margin: 0 auto 4rem;
+}
+
+.interests-header .section-title {
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+}
+
+.interests-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.interest-card {
+  padding: 2.5rem 2rem;
+  background: var(--navy-mid);
+  border: 1px solid rgba(201,146,46,0.15);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+  cursor: default;
+}
+
+.interest-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--forge), var(--brass));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s;
+}
+
+.interest-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(232,101,10,0.06) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.interest-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(201,146,46,0.4);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(232,101,10,0.1);
+}
+
+.interest-card:hover::before { transform: scaleX(1); }
+.interest-card:hover::after  { opacity: 1; }
+
+.interest-icon {
+  width: 56px; height: 56px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(232,101,10,0.1);
+  border: 1px solid rgba(232,101,10,0.2);
+  position: relative;
+}
+
+.interest-icon svg {
+  width: 28px; height: 28px;
+  stroke: var(--forge);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.interest-icon-corner {
+  position: absolute;
+  bottom: -4px; right: -4px;
+  width: 10px; height: 10px;
+  background: var(--navy-mid);
+  border-top: 1px solid rgba(232,101,10,0.3);
+  border-left: 1px solid rgba(232,101,10,0.3);
+}
+
+.interest-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--parchment);
+  margin-bottom: 0.8rem;
+}
+
+.interest-desc {
+  font-size: 0.95rem;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+.interest-card.featured {
+  grid-row: span 1;
+  background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+  border-color: rgba(232,101,10,0.3);
+}
+
+/* Physics card special */
+.interest-card.physics-card .interest-icon {
+  background: rgba(10,22,40,0.8);
+  border-color: rgba(201,146,46,0.4);
+}
+.interest-card.physics-card .interest-icon svg { stroke: var(--brass); }
+
+/* ═══════════════════════════════════
+   ACHIEVEMENTS
+═══════════════════════════════════ */
+#achievements {
+  padding: 8rem 6rem;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+
+#achievements::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brass), transparent);
+}
+
+#achievements::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brass), transparent);
+}
+
+.achievements-bg {
+  position: absolute;
+  right: -100px; top: 50%;
+  transform: translateY(-50%);
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(232,101,10,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.achievements-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.achievements-header {
+  margin-bottom: 4rem;
+}
+
+.achievements-header .section-title {
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+}
+
+.achievements-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* SPOTLIGHT ACHIEVEMENT */
+.spotlight-card {
+  background: linear-gradient(135deg, rgba(10,22,40,0.9), rgba(13,31,60,0.9));
+  border: 1px solid rgba(232,101,10,0.4);
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: linear-gradient(180deg, var(--forge), var(--brass));
+}
+
+.spotlight-card::after {
+  content: 'SPOTLIGHT';
+  position: absolute;
+  top: 2rem; right: -1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  color: var(--forge);
+  background: rgba(232,101,10,0.1);
+  border: 1px solid rgba(232,101,10,0.3);
+  padding: 0.25rem 0.6rem;
+  transform: rotate(90deg);
+}
+
+.spotlight-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--forge);
+  background: rgba(232,101,10,0.1);
+  border: 1px solid rgba(232,101,10,0.3);
+  padding: 0.35rem 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.spotlight-badge svg {
+  width: 14px; height: 14px;
+  stroke: var(--forge);
+  fill: none;
+  stroke-width: 2;
+}
+
+.spotlight-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--parchment);
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+.spotlight-desc {
+  font-size: 1rem;
+  color: var(--text-main);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.spotlight-desc strong { color: var(--brass); }
+
+.spotlight-meta {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(201,146,46,0.15);
+}
+
+.spotlight-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgba(201,146,46,0.3);
+  color: var(--parch-dim);
+}
+
+/* ACHIEVEMENT LIST */
+.achievement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.achievement-item {
+  padding: 1.5rem;
+  background: rgba(10,22,40,0.6);
+  border: 1px solid rgba(201,146,46,0.15);
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+  transition: border-color 0.3s, background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.achievement-item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 0;
+  background: rgba(232,101,10,0.04);
+  transition: width 0.35s;
+}
+
+.achievement-item:hover {
+  border-color: rgba(201,146,46,0.35);
+  background: rgba(10,22,40,0.8);
+}
+
+.achievement-item:hover::before { width: 100%; }
+
+.achievement-icon-wrap {
+  width: 44px; height: 44px;
+  flex-shrink: 0;
+  background: rgba(232,101,10,0.1);
+  border: 1px solid rgba(232,101,10,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.achievement-icon-wrap svg {
+  width: 22px; height: 22px;
+  stroke: var(--brass);
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.achievement-name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--parchment);
+  margin-bottom: 0.3rem;
+  display: block;
+}
+
+.achievement-detail {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════
+   DREAM SECTION
+═══════════════════════════════════ */
+#dream {
+  padding: 8rem 6rem;
+  background:
+    linear-gradient(135deg, rgba(10,10,10,0.97) 0%, rgba(10,22,40,0.97) 100%);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.dream-glow {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(232,101,10,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.dream-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.dream-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 3rem);
+  color: var(--parchment);
+  line-height: 1.4;
+  margin: 2rem 0;
+  position: relative;
+}
+
+.dream-quote::before {
+  content: '"';
+  font-size: 8rem;
+  line-height: 0;
+  position: absolute;
+  top: 1.2rem; left: -2rem;
+  color: rgba(232,101,10,0.15);
+  font-family: Georgia, serif;
+}
+
+.dream-quote em {
+  font-style: normal;
+  color: var(--forge);
+}
+
+.dream-sub {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════
+   CONTACT
+═══════════════════════════════════ */
+#contact {
+  padding: 8rem 6rem;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+
+#contact::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brass), transparent);
+}
+
+.contact-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  color: var(--parchment);
+  margin: 1rem 0 1.5rem;
+  line-height: 1.2;
+}
+
+.contact-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-dim);
+  margin-bottom: 3rem;
+  line-height: 1.8;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.9rem 2rem;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.contact-link.primary {
+  background: var(--forge);
+  color: var(--coal);
+  font-weight: 700;
+}
+
+.contact-link.primary:hover {
+  background: var(--brass);
+  box-shadow: 0 0 30px rgba(232,101,10,0.4);
+}
+
+.contact-link.secondary {
+  border: 1px solid rgba(201,146,46,0.35);
+  color: var(--parch-dim);
+}
+
+.contact-link.secondary:hover {
+  border-color: var(--brass);
+  color: var(--brass);
+  background: rgba(201,146,46,0.06);
+}
+
+.contact-link svg {
+  width: 16px; height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.school-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.9rem 2rem;
+  background: rgba(10,22,40,0.6);
+  border: 1px solid rgba(201,146,46,0.2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.school-dot {
+  width: 6px; height: 6px;
+  background: var(--forge);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* ═══════════════════════════════════
+   FOOTER
+═══════════════════════════════════ */
+footer {
+  background: var(--coal);
+  border-top: 1px solid rgba(201,146,46,0.15);
+  padding: 2rem 6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--brass);
+}
+
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.footer-gears {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.footer-gears svg {
+  fill: var(--rivet);
+}
+
+.footer-gears svg:nth-child(1) { width: 16px; height: 16px; animation: spin-slow 6s linear infinite; }
+.footer-gears svg:nth-child(2) { width: 12px; height: 12px; animation: spin-slow-rev 4s linear infinite; }
+.footer-gears svg:nth-child(3) { width: 20px; height: 20px; animation: spin-slow 10s linear infinite; }
+
+/* ═══════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════ */
+@media (max-width: 1024px) {
+  #hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 100px 3rem 4rem;
+  }
+  .gear-assembly { width: 320px; height: 320px; margin: 3rem auto 0; }
+  .hero-eyebrow  { justify-content: center; }
+  .hero-tags     { justify-content: center; }
+  .hero-cta      { margin: 0 auto; }
+  .hero-left     { padding-right: 0; }
+  .hero-name .accent-word::after { display: none; }
+  #about { padding: 6rem 3rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .portrait-frame { aspect-ratio: 4/3; max-width: 400px; margin: 0 auto; }
+  .about-content .section-title { text-align: center; }
+  .section-label { justify-content: center; }
+  #interests   { padding: 6rem 3rem; }
+  #achievements { padding: 6rem 3rem; }
+  .achievements-layout { grid-template-columns: 1fr; }
+  #dream   { padding: 6rem 3rem; }
+  #contact { padding: 6rem 3rem; }
+  footer   { padding: 2rem 3rem; }
+}
+
+@media (max-width: 768px) {
+  .interests-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-stats { grid-template-columns: 1fr 1fr; }
+  .contact-links { flex-direction: column; align-items: center; }
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 70px; left: 0; right: 0;
+    background: rgba(10,10,10,0.98);
+    padding: 2rem;
+    gap: 1.5rem;
+    border-bottom: 1px solid rgba(201,146,46,0.2);
+  }
+  footer { flex-direction: column; gap: 1rem; text-align: center; }
+}
+
+/* ═══════════════════════════════════
+   REDUCED MOTION
+═══════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .gear-1, .gear-2, .gear-3, .gear-4, .gear-5 { animation: none; }
+  .fade-up, .fade-left, .fade-right { opacity: 1; transform: none; transition: none; }
+  @keyframes emerge { to {} }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════
+     NAVIGATION
+════════════════════════════════ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <svg class="nav-logo-gear" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+      <path d="M25 15 C19.5 15 15 19.5 15 25 C15 30.5 19.5 35 25 35 C30.5 35 35 30.5 35 25 C35 19.5 30.5 15 25 15 Z M25 29 C22.8 29 21 27.2 21 25 C21 22.8 22.8 21 25 21 C27.2 21 29 22.8 29 25 C29 27.2 27.2 29 25 29 Z M22 6 L21 10.5 C19.5 11 18.1 11.8 16.9 12.8 L12.5 11.5 L9.5 16.5 L12.8 19.2 C12.6 19.8 12.5 20.4 12.5 21 L12.5 25 C12.5 25 12.5 25.5 12.5 26 L9.5 28.7 L12.5 33.7 L16.9 32.4 C18.1 33.4 19.5 34.2 21 34.7 L22 39 L28 39 L29 34.5 C30.5 34 31.9 33.2 33.1 32.2 L37.5 33.5 L40.5 28.5 L37.2 25.8 C37.4 25.2 37.5 24.6 37.5 24 L37.5 21.5 C37.5 21.5 37.5 21 37.5 20.5 L40.5 17.8 L37.5 12.8 L33.1 14.1 C31.9 13.1 30.5 12.3 29 11.8 L28 7 Z"/>
+    </svg>
+    ADP
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#interests">Interests</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Connect</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ════════════════════════════════
+     HERO
+════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow"><span></span>Grade 8B · TRINS</p>
+    <h1 class="hero-name">
+      Adwaith<br>
+      Deepthi
+      <span class="accent-word">Prasanth</span>
+    </h1>
+    <p class="hero-tagline">
+      Builder of worlds in brick and theory. A young mind forging the future — one gear, one equation, and one idea at a time.
+    </p>
+    <div class="hero-tags">
+      <span class="hero-tag">Mechanical Engineer</span>
+      <span class="hero-tag">Lego MOC Creator</span>
+      <span class="hero-tag">Physics Enthusiast</span>
+      <span class="hero-tag">FLL Competitor</span>
+    </div>
+    <a href="#about" class="hero-cta">
+      <span>Explore My World</span>
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-right">
+    <div class="gear-assembly">
+      <!-- Rotating Gear SVG Assembly -->
+      <svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="gearGrad1" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#C9922E" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#8B5E1A" stop-opacity="0.7"/>
+          </radialGradient>
+          <radialGradient id="gearGrad2" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#E8650A" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#B5541B" stop-opacity="0.7"/>
+          </radialGradient>
+          <radialGradient id="gearGrad3" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#4A3F2F" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#2A2018" stop-opacity="0.8"/>
+          </radialGradient>
+          <filter id="gearGlow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+          </filter>
+        </defs>
+
+        <!-- Background blueprint circles -->
+        <circle cx="240" cy="210" r="160" fill="none" stroke="rgba(201,146,46,0.05)" stroke-width="1" stroke-dasharray="6 4"/>
+        <circle cx="240" cy="210" r="120" fill="none" stroke="rgba(201,146,46,0.04)" stroke-width="1" stroke-dasharray="3 7"/>
+
+        <!-- GEAR 1 - Large main (center) -->
+        <g class="gear-1">
+          <path d="M240 130 L247 108 L255 130 L266 126 L268 108 L280 128 L290 119 L286 102 L300 116 L306 105 L296 123 L308 131 L314 120 L308 140 L322 143 L324 133 L322 155 L336 155 L334 145 L336 158 L322 162 L328 177 L336 171 L328 188 L314 185 L316 200 L326 198 L318 213 L305 207 L302 222 L312 224 L300 235 L289 226 L283 240 L292 245 L276 252 L268 242 L262 255 L269 262 L251 264 L247 254 L240 265 L233 254 L229 264 L211 262 L218 255 L212 242 L204 252 L188 245 L197 240 L191 226 L180 235 L168 224 L178 222 L175 207 L162 213 L154 198 L164 200 L166 185 L152 188 L144 177 L158 162 L144 158 L146 155 L158 155 L156 143 L144 145 L142 133 L158 140 L152 120 L158 131 L170 123 L160 105 L166 116 L180 102 L176 119 L186 128 L198 108 L200 126 L211 130 L213 108 L221 130 Z" fill="url(#gearGrad1)" stroke="rgba(201,146,46,0.3)" stroke-width="0.5" filter="url(#gearGlow)"/>
+          <circle cx="240" cy="210" r="50" fill="url(#gearGrad3)" stroke="rgba(201,146,46,0.4)" stroke-width="1"/>
+          <circle cx="240" cy="210" r="36" fill="none" stroke="rgba(201,146,46,0.2)" stroke-width="1"/>
+          <circle cx="240" cy="210" r="18" fill="rgba(10,22,40,0.8)" stroke="rgba(232,101,10,0.5)" stroke-width="1.5"/>
+          <!-- Spoke detail -->
+          <line x1="240" y1="192" x2="240" y2="228" stroke="rgba(201,146,46,0.3)" stroke-width="1.5"/>
+          <line x1="222" y1="210" x2="258" y2="210" stroke="rgba(201,146,46,0.3)" stroke-width="1.5"/>
+          <line x1="227" y1="197" x2="253" y2="223" stroke="rgba(201,146,46,0.3)" stroke-width="1.5"/>
+          <line x1="253" y1="197" x2="227" y2="223" stroke="rgba(201,146,46,0.3)" stroke-width="1.5"/>
+        </g>
+
+        <!-- GEAR 2 - Medium (upper-left) -->
+        <g class="gear-2">
+          <path d="M152 100 L156 86 L163 100 L170 97 L172 83 L180 95 L188 88 L184 76 L193 85 L197 77 L191 90 L200 96 L204 88 L198 104 L208 107 L212 99 L210 113 L220 115 L218 107 L220 116 L210 120 L214 131 L220 127 L214 138 L206 135 L206 148 L214 147 L208 158 L200 153 L197 164 L204 166 L196 175 L188 169 L182 179 L188 183 L176 188 L170 181 L164 189 L168 194 L156 196 L152 188 L148 196 L136 194 L140 189 L134 181 L128 188 L116 183 L122 179 L116 169 L110 175 L102 166 L109 164 L106 153 L98 158 L92 147 L100 148 L100 135 L92 138 L86 127 L90 116 L100 120 L98 107 L104 99 L108 107 L112 95 L116 77 L120 85 L129 76 L125 88 L133 97 L141 83 L143 97 Z" fill="url(#gearGrad2)" stroke="rgba(232,101,10,0.3)" stroke-width="0.5" filter="url(#gearGlow)"/>
+          <circle cx="152" cy="150" r="32" fill="url(#gearGrad3)" stroke="rgba(232,101,10,0.35)" stroke-width="1"/>
+          <circle cx="152" cy="150" r="20" fill="none" stroke="rgba(232,101,10,0.2)" stroke-width="1"/>
+          <circle cx="152" cy="150" r="10" fill="rgba(10,22,40,0.8)" stroke="rgba(232,101,10,0.4)" stroke-width="1.5"/>
+          <line x1="152" y1="130" x2="152" y2="170" stroke="rgba(232,101,10,0.3)" stroke-width="1.5"/>
+          <line x1="132" y1="150" x2="172" y2="150" stroke="rgba(232,101,10,0.3)" stroke-width="1.5"/>
+        </g>
+
+        <!-- GEAR 3 - Large (lower-right) -->
+        <g class="gear-3">
+          <path d="M330 270 L337 252 L345 270 L354 266 L358 249 L368 263 L378 256 L373 240 L385 251 L390 241 L382 256 L393 263 L399 252 L392 268 L405 272 L409 261 L405 278 L418 280 L414 270 L416 280 L402 285 L407 300 L413 296 L405 310 L395 306 L394 322 L402 322 L393 333 L383 326 L379 340 L386 344 L374 350 L366 342 L360 353 L365 359 L350 360 L346 351 L338 360 L330 353 L324 362 L309 361 L313 354 L307 342 L299 350 L287 344 L294 340 L290 326 L280 333 L271 322 L279 322 L278 306 L268 310 L260 299 L267 295 L262 280 L248 280 L252 270 L264 272 L267 258 L256 261 L257 247 L268 253 L276 239 L270 254 L281 263 L293 249 L298 259 L310 248 L313 265 Z" fill="url(#gearGrad1)" stroke="rgba(201,146,46,0.3)" stroke-width="0.5" filter="url(#gearGlow)"/>
+          <circle cx="330" cy="310" r="40" fill="url(#gearGrad3)" stroke="rgba(201,146,46,0.35)" stroke-width="1"/>
+          <circle cx="330" cy="310" r="26" fill="none" stroke="rgba(201,146,46,0.2)" stroke-width="1"/>
+          <circle cx="330" cy="310" r="13" fill="rgba(10,22,40,0.8)" stroke="rgba(201,146,46,0.5)" stroke-width="1.5"/>
+          <line x1="330" y1="284" x2="330" y2="336" stroke="rgba(201,146,46,0.3)" stroke-width="1.5"/>
+          <line x1="304" y1="310" x2="356" y2="310" stroke="rgba(201,146,46,0.3)" stroke-width="1.5"/>
+          <line x1="311" y1="291" x2="349" y2="329" stroke="rgba(201,146,46,0.3)" stroke-width="1.5"/>
+          <line x1="349" y1="291" x2="311" y2="329" stroke="rgba(201,146,46,0.3)" stroke-width="1.5"/>
+        </g>
+
+        <!-- GEAR 4 - Small (left-lower) -->
+        <g class="gear-4">
+          <path d="M100 250 L104 238 L110 250 L117 246 L120 234 L128 244 L135 238 L131 228 L140 236 L143 228 L137 241 L145 247 L149 238 L143 252 L152 255 L155 246 L152 258 L160 260 L158 252 L160 261 L150 265 L153 275 L158 271 L152 281 L144 277 L143 288 L150 288 L143 298 L135 292 L131 302 L137 306 L127 311 L120 304 L113 312 L118 317 L106 318 L102 310 L98 318 L86 317 L91 312 L84 304 L77 311 L67 306 L73 302 L69 292 L61 298 L54 288 L61 288 L60 277 L52 281 L46 271 L51 275 L48 265 L40 261 L42 252 L40 260 L48 258 L45 246 L49 255 L57 252 L51 238 L55 247 L63 241 L57 228 L60 236 L69 228 L72 238 L79 244 L80 234 L88 246 Z" fill="url(#gearGrad2)" stroke="rgba(232,101,10,0.25)" stroke-width="0.5" filter="url(#gearGlow)"/>
+          <circle cx="100" cy="280" r="28" fill="url(#gearGrad3)" stroke="rgba(232,101,10,0.3)" stroke-width="1"/>
+          <circle cx="100" cy="280" r="16" fill="none" stroke="rgba(232,101,10,0.2)" stroke-width="1"/>
+          <circle cx="100" cy="280" r="8" fill="rgba(10,22,40,0.8)" stroke="rgba(232,101,10,0.4)" stroke-width="1.5"/>
+        </g>
+
+        <!-- GEAR 5 - Small (upper-right) -->
+        <g class="gear-5">
+          <path d="M370 100 L374 88 L380 100 L387 96 L390 84 L398 94 L405 88 L401 78 L410 86 L413 78 L407 91 L415 97 L419 88 L413 102 L422 105 L425 96 L422 108 L430 110 L428 102 L430 111 L420 115 L423 125 L428 121 L422 131 L414 128 L413 139 L420 139 L413 149 L405 143 L401 153 L407 157 L397 162 L390 155 L383 163 L388 168 L376 169 L372 161 L368 169 L356 168 L361 163 L354 155 L347 162 L337 157 L343 153 L339 143 L331 149 L324 139 L331 139 L330 128 L322 131 L316 121 L321 125 L318 115 L310 111 L312 102 L310 110 L318 108 L315 96 L319 105 L328 102 L322 88 L326 97 L334 91 L330 101 L337 96 L345 84 L348 96 L356 100 Z" fill="url(#gearGrad1)" stroke="rgba(201,146,46,0.2)" stroke-width="0.5" filter="url(#gearGlow)"/>
+          <circle cx="370" cy="140" r="26" fill="url(#gearGrad3)" stroke="rgba(201,146,46,0.3)" stroke-width="1"/>
+          <circle cx="370" cy="140" r="14" fill="none" stroke="rgba(201,146,46,0.2)" stroke-width="1"/>
+          <circle cx="370" cy="140" r="7" fill="rgba(10,22,40,0.8)" stroke="rgba(201,146,46,0.4)" stroke-width="1.5"/>
+        </g>
+
+        <!-- Connecting rods/pipes -->
+        <line x1="176" y1="165" x2="210" y2="185" stroke="rgba(74,63,47,0.6)" stroke-width="4" stroke-linecap="round"/>
+        <line x1="280" y1="240" x2="310" y2="278" stroke="rgba(74,63,47,0.6)" stroke-width="4" stroke-linecap="round"/>
+        <line x1="128" y1="268" x2="168" y2="258" stroke="rgba(74,63,47,0.5)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="345" y1="165" x2="335" y2="200" stroke="rgba(74,63,47,0.5)" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- Rivet bolts at junctions -->
+        <circle cx="176" cy="165" r="4" fill="var(--brass)"/>
+        <circle cx="210" cy="185" r="4" fill="var(--brass)"/>
+        <circle cx="280" cy="240" r="4" fill="var(--brass)"/>
+        <circle cx="310" cy="278" r="4" fill="var(--brass)"/>
+        <circle cx="128" cy="268" r="3" fill="var(--copper)"/>
+        <circle cx="345" cy="165" r="3" fill="var(--copper)"/>
+
+        <!-- Center text -->
+        <text x="240" y="213" text-anchor="middle" font-family="'Cinzel Decorative', serif" font-size="8" fill="rgba(201,146,46,0.7)" letter-spacing="2">ADP</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <polyline points="6 9 12 15 18 9"/>
+    </svg>
+    Scroll Down
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     ABOUT
+════════════════════════════════ -->
+<section id="about">
+  <div class="about-bg-text">ENGINEER</div>
+  <div class="about-grid">
+    <div class="about-portrait fade-left">
+      <div class="portrait-frame">
+        <div class="portrait-corner tl"></div>
+        <div class="portrait-corner tr"></div>
+        <div class="portrait-corner bl"></div>
+        <div class="portrait-corner br"></div>
+        <div class="portrait-initials">ADP</div>
+      </div>
+      <div class="portrait-badge">
+        Grade<br>8B
+      </div>
+    </div>
+
+    <div class="about-content">
+      <p class="section-label fade-up">System Log 001</p>
+      <h2 class="section-title fade-up" style="font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:1.5rem">
+        The Mind<br>Behind the Machine
+      </h2>
+      <p class="about-intro fade-up">
+        They say the best engineers see the world as a system waiting to be understood. At <strong>Trivandrum International School</strong>, that's exactly who Adwaith is — a student who dissects reality with the curiosity of a scientist and rebuilds it with the hands of a craftsman.
+      </p>
+      <p class="about-intro fade-up" style="transition-delay:0.1s">
+        Whether he's constructing an intricate <strong>Lego MOC</strong> that defies physics, debating the laws of motion with his teachers, or diving deep into the social mechanics of <strong>fast fashion</strong> — Adwaith approaches every challenge like an engineer approaches a blueprint: methodically, creatively, and with an eye for the unexpected.
+      </p>
+
+      <div class="about-stats fade-up" style="transition-delay:0.2s">
+        <div class="stat-box" data-rivet="•">
+          <span class="stat-number">8th</span>
+          <span class="stat-label">Grade · TRINS</span>
+        </div>
+        <div class="stat-box" data-rivet="•">
+          <span class="stat-number">FLL</span>
+          <span class="stat-label">National Level</span>
+        </div>
+        <div class="stat-box" data-rivet="•">
+          <span class="stat-number">Awd</span>
+          <span class="stat-label">Laureate Rank</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     INTERESTS
+════════════════════════════════ -->
+<section id="interests">
+  <div class="interests-header">
+    <p class="section-label fade-up">Field Notes</p>
+    <h2 class="section-title fade-up" style="transition-delay:0.1s">
+      What Drives<br>the Engine
+    </h2>
+  </div>
+
+  <div class="interests-grid">
+    <!-- Lego -->
+    <div class="interest-card featured fade-up" style="--i:0">
+      <div class="interest-icon">
+        <!-- Brick icon -->
+        <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="2" ry="2"/><circle cx="8" cy="8" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="16" cy="8" r="2"/></svg>
+        <div class="interest-icon-corner"></div>
+      </div>
+      <h3 class="interest-title">Lego MOC Architect</h3>
+      <p class="interest-desc">Every brick is a decision. Adwaith builds custom Lego models (MOCs) that go beyond instructions — designing structures, mechanisms, and machines that exist nowhere else in the world. Engineering disguised as play.</p>
+    </div>
+
+    <!-- Physics -->
+    <div class="interest-card physics-card fade-up" style="--i:1">
+      <div class="interest-icon">
+        <!-- Atom icon -->
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+        <div class="interest-icon-corner"></div>
+      </div>
+      <h3 class="interest-title">Physics Devotee</h3>
+      <p class="interest-desc">The language of the universe. From Newton's laws to quantum curiosity — Physics isn't just a favourite subject for Adwaith, it's the lens through which he makes sense of everything around him.</p>
+    </div>
+
+    <!-- Movies -->
+    <div class="interest-card fade-up" style="--i:2">
+      <div class="interest-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="17" y1="7" x2="22" y2="7"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="2" y1="17" x2="7" y2="17"/></svg>
+        <div class="interest-icon-corner"></div>
+      </div>
+      <h3 class="interest-title">Cinema Explorer</h3>
+      <p class="interest-desc">Film is engineering of a different kind — storytelling through light, sound, and time. Adwaith sees movies as moving blueprints of human experience, dissecting them with the same rigor as a physics problem.</p>
+    </div>
+
+    <!-- Mechanical Engineering Dream -->
+    <div class="interest-card fade-up" style="--i:3">
+      <div class="interest-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <div class="interest-icon-corner"></div>
+      </div>
+      <h3 class="interest-title">Designer & Maker</h3>
+      <p class="interest-desc">The urge to make things — to sketch an idea and see it exist in the physical world. From Lego mechanisms to fast fashion deconstructions, Adwaith's hands are always building something.</p>
+    </div>
+
+    <!-- Innovation / Research -->
+    <div class="interest-card fade-up" style="--i:4">
+      <div class="interest-icon">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <div class="interest-icon-corner"></div>
+      </div>
+      <h3 class="interest-title">Deep Research</h3>
+      <p class="interest-desc">The Fast Fashion project proved it: Adwaith can take a complex societal issue and decode it like a circuit diagram. Research isn't just homework — it's detective work with real-world stakes.</p>
+    </div>
+
+    <!-- FLL Robotics -->
+    <div class="interest-card fade-up" style="--i:5">
+      <div class="interest-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><path d="M8 15h.01"/><path d="M16 15h.01"/></svg>
+        <div class="interest-icon-corner"></div>
+      </div>
+      <h3 class="interest-title">FLL Robotics</h3>
+      <p class="interest-desc">First Lego League — where Lego meets programming, teamwork, and national-level competition. Adwaith took his team to the national stage, proving that passionate engineering leaves no room for second place.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     ACHIEVEMENTS
+════════════════════════════════ -->
+<section id="achievements">
+  <div class="achievements-bg"></div>
+  <div class="achievements-inner">
+    <div class="achievements-header">
+      <p class="section-label fade-up">Mission Logs</p>
+      <h2 class="section-title fade-up" style="font-size:clamp(1.8rem,3vw,2.8rem);transition-delay:0.1s">
+        Forged in the<br>Heat of Achievement
+      </h2>
+    </div>
+
+    <div class="achievements-layout">
+      <!-- Spotlight -->
+      <div class="spotlight-card fade-left">
+        <div class="spotlight-badge">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Spotlight Project
+        </div>
+        <h3 class="spotlight-title">The Fast Fashion Exposé</h3>
+        <p class="spotlight-desc">
+          What begins as clothing ends as crisis. Adwaith's research project on <strong>Fast Fashion</strong> dissected one of the most destructive economic engines of the modern world — tracing supply chains, environmental devastation, and the psychology of disposable culture. Not a surface-level report, but a full systems analysis from a student who refuses to accept things at face value.
+        </p>
+        <div class="spotlight-meta">
+          <span class="spotlight-tag">Research</span>
+          <span class="spotlight-tag">Systems Thinking</span>
+          <span class="spotlight-tag">Environmental</span>
+        </div>
+      </div>
+
+      <!-- Achievement list -->
+      <div class="achievement-list">
+        <div class="achievement-item fade-right" style="--i:0">
+          <div class="achievement-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12 15l-8.246 4.33 1.574-9.165L.755 9.67l9.196-1.337L12 0l2.049 8.333 9.196 1.337-5.573 5.495 1.574 9.165z"/></svg>
+          </div>
+          <div>
+            <span class="achievement-name">Academic Laureate</span>
+            <p class="achievement-detail">Awarded the Academic Laureate distinction — a recognition reserved for students who don't just pass the bar, they redesign it entirely.</p>
+          </div>
+        </div>
+
+        <div class="achievement-item fade-right" style="--i:1">
+          <div class="achievement-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <div>
+            <span class="achievement-name">FLL National Levels</span>
+            <p class="achievement-detail">First Lego League — national stage competitor. Built and programmed robots under pressure, proving that STEM mastery and teamwork are not separate skills.</p>
+          </div>
+        </div>
+
+        <div class="achievement-item fade-right" style="--i:2">
+          <div class="achievement-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div>
+            <span class="achievement-name">Academic Excellence</span>
+            <p class="achievement-detail">Consistent top-tier academic performance across disciplines. Physics favourite, but no subject left behind — a true polymath in the making.</p>
+          </div>
+        </div>
+
+        <div class="achievement-item fade-right" style="--i:3">
+          <div class="achievement-icon-wrap">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <div>
+            <span class="achievement-name">TRINS — Class 8B Leader</span>
+            <p class="achievement-detail">At Trivandrum International School, Adwaith doesn't just attend class — he shapes it. A student others look to, both in results and in curiosity.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     DREAM SECTION
+════════════════════════════════ -->
+<section id="dream">
+  <div class="dream-glow"></div>
+  <div class="dream-inner">
+    <p class="section-label fade-up" style="justify-content:center">Mission Objective</p>
+    <p class="dream-quote fade-up" style="transition-delay:0.15s">
+      To become a <em>Mechanical Engineer</em> — and build the things that move the world.
+    </p>
+    <p class="dream-sub fade-up" style="transition-delay:0.3s">Adwaith Deepthi Prasanth · Class of the Future</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     CONTACT
+════════════════════════════════ -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="section-label fade-up" style="justify-content:center">Open Channel</p>
+    <h2 class="contact-title fade-up" style="transition-delay:0.1s">
+      Let's Build<br>Something Together
+    </h2>
+    <p class="contact-subtitle fade-up" style="transition-delay:0.2s">
+      Whether it's a conversation about physics, a Lego collaboration, or just a shared love of movies — Adwaith is always open to connecting with fellow curious minds.
+    </p>
+
+    <div class="contact-links fade-up" style="transition-delay:0.3s">
+      <a href="mailto:adwaith@example.com" class="contact-link primary">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>Send a Message</span>
+      </a>
+      <a href="#" class="contact-link secondary">
+        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a href="#" class="contact-link secondary">
+        <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+
+    <div class="school-info fade-up" style="transition-delay:0.4s">
+      <span class="school-dot"></span>
+      Trivandrum International School (TRINS) · Thiruvananthapuram, Kerala
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     FOOTER
+════════════════════════════════ -->
+<footer>
+  <span class="footer-brand">Adwaith Deepthi Prasanth</span>
+  <span class="footer-copy">© 2025 · Engineer in the Making · TRINS 8B</span>
+  <div class="footer-gears">
+    <svg viewBox="0 0 50 50"><path d="M25 15C19.5 15 15 19.5 15 25C15 30.5 19.5 35 25 35C30.5 35 35 30.5 35 25C35 19.5 30.5 15 25 15Z M25 29C22.8 29 21 27.2 21 25C21 22.8 22.8 21 25 21C27.2 21 29 22.8 29 25C29 27.2 27.2 29 25 29Z M22 6L21 10.5C19.5 11 18.1 11.8 16.9 12.8L12.5 11.5L9.5 16.5L12.8 19.2C12.6 19.8 12.5 20.4 12.5 21L12.5 25C12.5 25 12.5 25.5 12.5 26L9.5 28.7L12.5 33.7L16.9 32.4C18.1 33.4 19.5 34.2 21 34.7L22 39L28 39L29 34.5C30.5 34 31.9 33.2 33.1 32.2L37.5 33.5L40.5 28.5L37.2 25.8C37.4 25.2 37.5 24.6 37.5 24L37.5 21.5C37.5 21.5 37.5 21 37.5 20.5L40.5 17.8L37.5 12.8L33.1 14.1C31.9 13.1 30.5 12.3 29 11.8L28 7Z"/></svg>
+    <svg viewBox="0 0 50 50"><path d="M25 15C19.5 15 15 19.5 15 25C15 30.5 19.5 35 25 35C30.5 35 35 30.5 35 25C35 19.5 30.5 15 25 15Z M25 29C22.8 29 21 27.2 21 25C21 22.8 22.8 21 25 21C27.2 21 29 22.8 29 25C29 27.2 27.2 29 25 29Z M22 6L21 10.5C19.5 11 18.1 11.8 16.9 12.8L12.5 11.5L9.5 16.5L12.8 19.2C12.6 19.8 12.5 20.4 12.5 21L12.5 25C12.5 25 12.5 25.5 12.5 26L9.5 28.7L12.5 33.7L16.9 32.4C18.1 33.4 19.5 34.2 21 34.7L22 39L28 39L29 34.5C30.5 34 31.9 33.2 33.1 32.2L37.5 33.5L40.5 28.5L37.2 25.8C37.4 25.2 37.5 24.6 37.5 24L37.5 21.5C37.5 21.5 37.5 21 37.5 20.5L40.5 17.8L37.5 12.8L33.1 14.1C31.9 13.1 30.5 12.3 29 11.8L28 7Z"/></svg>
+    <svg viewBox="0 0 50 50"><path d="M25 15C19.5 15 15 19.5 15 25C15 30.5 19.5 35 25 35C30.5 35 35 30.5 35 25C35 19.5 30.5 15 25 15Z M25 29C22.8 29 21 27.2 21 25C21 22.8 22.8 21 25 21C27.2 21 29 22.8 29 25C29 27.2 27.2 29 25 29Z M22 6L21 10.5C19.5 11 18.1 11.8 16.9 12.8L12.5 11.5L9.5 16.5L12.8 19.2C12.6 19.8 12.5 20.4 12.5 21L12.5 25C12.5 25 12.5 25.5 12.5 26L9.5 28.7L12.5 33.7L16.9 32.4C18.1 33.4 19.5 34.2 21 34.7L22 39L28 39L29 34.5C30.5 34 31.9 33.2 33.1 32.2L37.5 33.5L40.5 28.5L37.2 25.8C37.4 25.2 37.5 24.6 37.5 24L37.5 21.5C37.5 21.5 37.5 21 37.5 20.5L40.5 17.8L37.5 12.8L33.1 14.1C31.9 13.1 30.5 12.3 29 11.8L28 7Z"/></svg>
+  </div>
+</footer>
+
+<script>
+// ═══════════════════════════════════
+//  NAV TOGGLE (mobile)
+// ═══════════════════════════════════
+const navToggle = document.getElementById('navToggle');
+const navLinks  = document.getElementById('navLinks');
+
+navToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+// ═══════════════════════════════════
+//  NAVBAR SCROLL BEHAVIOUR
+// ═══════════════════════════════════
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) {
+    navbar.style.background = 'rgba(10,10,10,0.97)';
+    navbar.style.borderBottomColor = 'rgba(201,146,46,0.4)';
+  } else {
+    navbar.style.background = 'rgba(10,10,10,0.92)';
+    navbar.style.borderBottomColor = 'rgba(201,146,46,0.3)';
+  }
+});
+
+// ═══════════════════════════════════
+//  INTERSECTION OBSERVER — FADE ANIMATIONS
+// ═══════════════════════════════════
+const animEls = document.querySelectorAll('.fade-up, .fade-left, .fade-right');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, {
+  threshold: 0.12,
+  rootMargin: '0px 0px -40px 0px'
+});
+
+animEls.forEach(el => observer.observe(el));
+
+// ═══════════════════════════════════
+//  STAGGER CHILDREN
+// ═══════════════════════════════════
+document.querySelectorAll('.stagger-child').forEach((el, i) => {
+  el.style.setProperty('--i', i);
+});
+
+// ═══════════════════════════════════
+//  ACTIVE NAV HIGHLIGHT
+// ═══════════════════════════════════
+const sections = document.querySelectorAll('section[id]');
+const navItems = document.querySelectorAll('.nav-links a');
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navItems.forEach(a => {
+        a.style.color = '';
+        if (a.getAttribute('href') === `#${id}`) {
+          a.style.color = 'var(--forge)';
+        }
+      });
+    }
+  });
+}, { threshold: 0.4 });
+
+sections.forEach(s => sectionObserver.observe(s));
+
+// ═══════════════════════════════════
+//  SUBTLE PARALLAX on gear assembly
+// ═══════════════════════════════════
+const gearAssembly = document.querySelector('.gear-assembly');
+if (gearAssembly) {
+  window.addEventListener('mousemove', (e) => {
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight / 2;
+    const dx = (e.clientX - cx) / cx;
+    const dy = (e.clientY - cy) / cy;
+    gearAssembly.style.transform = `translate(${dx * 12}px, ${dy * 8}px)`;
+  });
+}
+</script>
+</body>
+</html>
